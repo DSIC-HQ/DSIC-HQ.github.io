@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Protected Domain Program" active="protection" description="Preview the planned DSIC website monitoring inclusion request form.">
+  <section class="page-hero"><div class="container" data-reveal><span class="eyebrow">Services / Defensive monitoring</span><h1>Protected Domain Program.</h1><p>The planned programme is intended for eligible website owners and authorized representatives seeking low-impact monitoring of public service-health signals.</p></div></section>
+  <section class="content-section"><div class="container form-layout">
+    <aside class="form-aside"><div class="notice notice-warning"><strong>Protected Domain Intake</strong><p>Requests are recorded for eligibility and ownership verification before monitoring begins.</p></div><h2>Planned monitoring scope</h2><ul class="safe-list"><li>Availability and uptime observations.</li><li>DNS and TLS certificate status.</li><li>Response-time trends and other low-impact public signals.</li><li>Notification to verified owner contacts when appropriate.</li></ul><p class="small-muted">The programme is not currently operational. Any future inclusion would require eligibility review, verified owner contact, documented monitoring limits, and defined procedures. It is not a penetration test or a substitute for a full security assessment.</p></aside>
+    <form class="request-form" data-live-form data-kind="domain">
+      <div class="form-heading"><span class="eyebrow">Planned request form</span><h2>Website details</h2><p>Submit your domain details for defensive availability and TLS monitoring review.</p></div>
+      <label>Website domain<input type="text" name="domain" placeholder="example.org" required pattern="([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}" /></label>
+      <label>Your relationship to this website<select name="role" required><option value="">Select your role</option><option>Website owner</option><option>Authorized administrator</option><option>Organization representative</option><option>Other / not sure</option></select></label>
+      <label>Organization name <span class="optional">(optional)</span><input type="text" name="organization" maxlength="120" placeholder="Organization or project name" /></label>
+      <label>What would you like monitored?<textarea name="scope" rows="4" maxlength="1000" placeholder="For example: public website availability and certificate status." required></textarea></label>
+      <label>Asset type<select name="asset_type" required><option value="">Select asset type</option><option>Public website</option><option>API / web service</option><option>Mail domain</option><option>Multiple related domains</option><option>Other public-facing service</option></select></label><label>Additional domains <span class="optional">(optional)</span><textarea name="additional_domains" rows="2" maxlength="1000" placeholder="One domain per line. Only domains you control."></textarea></label><label>Monitoring interest<select name="monitoring_interest" required><option value="">Select interest</option><option>Availability / uptime</option><option>DNS status</option><option>TLS certificate expiry</option><option>Response-time trend</option><option>General public service health</option><option>Discuss first</option></select></label><label>Service importance<select name="service_criticality"><option>Low</option><option selected>Normal</option><option>High</option><option>Business-critical</option></select></label><label>Preferred notification channel<input name="notification_channel" maxlength="100" /></label><label>Operational context<textarea name="operational_context" rows="3" maxlength="800"></textarea></label>
+<label>Contact email <span class="required">(required)</span><input type="email" name="email" placeholder="name@example.com" autocomplete="email" required maxlength="254" /></label>
+      <label class="check-row"><input type="checkbox" required /> I confirm that I am the owner or authorized representative of the specified domain(s).</label>
+      <button class="button button-primary" type="submit">Submit Protection Request <span aria-hidden="true">↗</span></button>
+      <p class="form-result" data-form-result role="status" aria-live="polite"></p>
+    </form>
+  </div></section>
+  <script is:inline>
+
+document.querySelectorAll('[data-live-form]').forEach(form => {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const result = form.querySelector('[data-form-result]');
+    if (result) result.textContent = 'This programme is not operational.';
+  });
+});
+</script>
+</BaseLayout>

@@ -1,0 +1,45 @@
+
+/* Services and request form additions */
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service-card{padding:27px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);display:flex;flex-direction:column;align-items:flex-start;min-height:320px;transition:transform .25s,border-color .25s}
+.service-card:hover{transform:translateY(-4px);border-color:rgba(108,169,232,.55)}
+.service-card-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.service-tag,.optional{font-size:10px;color:var(--muted)}
+.service-card h2{font:700 22px/1.3 var(--font-display);letter-spacing:-.03em;margin:36px 0 12px}
+.service-card p{color:var(--muted);font-size:13px;line-height:1.85;margin:0 0 24px;flex:1}
+.notice{padding:20px 22px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);font-size:13px}
+.notice strong{display:block;color:var(--text);font:700 14px var(--font-display);margin-bottom:6px}
+.notice p{color:var(--muted);margin:0;line-height:1.8}
+.notice-warning{border-left:3px solid #d5a45a}
+.content-section>.container>.notice{margin-top:26px}
+.form-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:38px;align-items:start}
+.form-aside h2{font:700 22px var(--font-display);margin:30px 0 14px}
+.safe-list{padding-left:19px;color:var(--muted);font-size:13px;line-height:1.9}
+.safe-list li{margin:8px 0}
+.small-muted{font-size:12px;color:var(--muted);line-height:1.8;margin-top:22px}
+.request-form{padding:30px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);display:grid;gap:19px}
+.form-heading h2{font:700 25px var(--font-display);margin:10px 0 4px}
+.form-heading p{color:var(--muted);font-size:12px;margin:0}
+.request-form>label:not(.check-row){display:grid;gap:8px;font-size:12px;font-weight:700;color:var(--text)}
+.request-form input:not([type=checkbox]),.request-form select,.request-form textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:12px 13px;background:var(--bg);color:var(--text);font:400 13px "DM Sans",sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.request-form textarea{resize:vertical;min-height:110px}
+.request-form input:focus,.request-form select:focus,.request-form textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(108,169,232,.12)}
+.request-form input::placeholder,.request-form textarea::placeholder{color:var(--muted);opacity:.7}
+.check-row{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:11px;line-height:1.7;font-weight:400}
+.check-row input{margin-top:3px;accent-color:var(--blue-500);flex-shrink:0}
+.form-result{display:none;margin:0;padding:12px 14px;border-radius:9px;background:var(--bg);color:var(--blue-500);font-size:12px}
+.form-result.is-active{display:block}
+@media(max-width:980px){.service-grid{grid-template-columns:1fr 1fr}.form-layout{grid-template-columns:1fr}}
+@media(max-width:760px){.service-grid{grid-template-columns:1fr}.service-card{min-height:270px}.request-form{padding:22px}.form-layout{gap:26px}}
+
+
+/* Polished bilingual form controls */
+.request-form input:not([type=checkbox]),.request-form select,.request-form textarea{min-height:47px;border-radius:11px;padding:12px 14px;line-height:1.75;transition:border-color .18s,box-shadow .18s,background .18s}
+.request-form select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2391a4b7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:42px}
+.request-form input:focus-visible,.request-form select:focus-visible,.request-form textarea:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px;box-shadow:0 0 0 4px rgba(108,169,232,.12)}
+.request-form button{min-height:46px;border-radius:10px;font-weight:700;transition:transform .16s,filter .16s}
+.request-form button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+html[dir=rtl] .request-form input:not([type=checkbox]),html[dir=rtl] .request-form select,html[dir=rtl] .request-form textarea{text-align:right;font-family:Vazirmatn,sans-serif!important}
+html[dir=rtl] .request-form select{background-position:left 14px center;padding-right:14px;padding-left:42px}
+html[dir=rtl] .request-form input[type=email],html[dir=rtl] .request-form input[type=url],html[dir=rtl] .request-form input[type=text]{direction:rtl}
+.request-form input[type=email],.request-form input[type=url]{direction:ltr;text-align:left}

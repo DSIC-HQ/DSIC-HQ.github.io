@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Public Security & Website Check" active="security-review" description="Passive public checks for a domain or public IPv4 address.">
+<section class="page-hero"><div class="container" data-reveal><span class="eyebrow">Services / Public diagnostics</span><h1>Public Security & Website Check.</h1><p>Enter a public domain or IPv4 address to review basic, non-intrusive configuration and website signals.</p></div></section>
+<section class="content-section"><div class="container checker-wrap"><div class="checker-intro"><div><span class="eyebrow">PLANNED SERVICE</span><h2>Analyze a public endpoint</h2><p>Checks DNS, homepage availability, HTTPS/TLS certificate metadata, selected security headers, and basic SEO signals.</p></div></div>
+<div class="checker-input"><input id="checkTarget" disabled type="text" autocomplete="url" spellcheck="false" placeholder="example.com or 203.0.113.10" aria-label="Domain or public IPv4 address"><button class="button button-primary" id="runCheck" disabled type="button">Run check ↗</button></div>
+<p class="checker-consent">Use only domains or servers you own or are authorized to assess. This tool performs DNS lookup and one homepage request only. It does not scan ports, probe vulnerabilities, enumerate directories, or exploit systems.</p>
+<div id="checkStatus" class="check-status" role="status" aria-live="polite">Planned service — currently unavailable. No checks are performed.</div><div id="checkResults" class="check-results" hidden></div>
+</div>
+<div class="container form-layout" style="margin-top:36px">
+  <aside class="form-aside">
+    <div class="notice notice-warning"><strong>Authorized Assessment Intake</strong><p>Formal website security reviews are performed strictly with verified authorization and documented scope.</p></div>
+    <h2>Assessment guidelines</h2>
+    <ul class="safe-list">
+      <li>Only submit domains or web applications you own or have written authorization to assess.</li>
+      <li>Define clear testing boundaries, environment type, and preferred contact window.</li>
+      <li>Do not include administrative credentials or private API tokens in this form.</li>
+    </ul>
+  </aside>
+  <form class="request-form" data-live-form data-kind="security_review">
+    <div class="form-heading"><span class="eyebrow">Formal Request</span><h2>Request a Website Security Assessment</h2><p>Submit your target asset and scope for authorized defensive review.</p></div>
+    <label>Target domain or web asset<input type="text" name="target" placeholder="example.org" required maxlength="160" /></label>
+    <label>Authorization role<select name="role" required><option value="">Select role</option><option>Asset owner</option><option>Authorized technical lead</option><option>Organization representative</option></select></label>
+    <label>Assessment type<select name="review_type" required><option value="">Select type</option><option>Configuration & TLS hardening review</option><option>Web application defensive review</option><option>Pre-launch security posture check</option><option>Other authorized review</option></select></label>
+    <label>Scope & boundaries<textarea name="scope" rows="4" maxlength="1200" placeholder="Specify in-scope URLs, environment (production/staging), and any constraints." required></textarea></label>
+    <label>Contact email <span class="required">(required)</span><input type="email" name="email" placeholder="name@example.com" required maxlength="254" /></label>
+    <label class="check-row"><input type="checkbox" required /> I confirm I hold legal authority to request a security assessment for this asset.</label>
+    <button class="button button-primary" type="submit">Submit Security Review Request <span aria-hidden="true">↗</span></button>
+    <p class="form-result" data-form-result role="status" aria-live="polite"></p>
+  </form>
+</div>
+</section>
+<style>
+.checker-wrap{max-width:1120px}.checker-intro{padding:26px;border:1px solid var(--border);border-radius:var(--radius-md);background:linear-gradient(130deg,var(--surface),var(--surface-2));margin-bottom:18px}.checker-intro h2{font:700 24px var(--font-display);margin:8px 0}.checker-intro p{color:var(--muted);margin:0}.checker-input{display:flex;gap:12px;padding:18px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}.checker-input input{flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:15px;color:var(--text);font:inherit}.checker-consent{font-size:12px;color:var(--muted);line-height:1.8;margin:12px 2px 20px}.check-status{color:var(--muted);font-size:13px;margin:12px 0}.check-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.check-panel{padding:22px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);min-width:0}.check-panel h3{margin:0 0 15px;font:700 16px var(--font-display)}.check-line{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px}.check-line:last-child{border:0}.check-line span:first-child{color:var(--muted)}.check-value{font-weight:650;text-align:right;overflow-wrap:anywhere}.check-pill{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--surface-2);font-size:10px}.check-pill.good{color:#269b70}.check-pill.warn{color:#c58a25}.check-pill.bad{color:#d45d62}.check-wide{grid-column:1/-1}.check-note{font-size:12px;line-height:1.8;color:var(--muted);margin:7px 0}.check-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.check-head h2{font-size:22px;margin:0}.check-subtitle{font-size:11px;color:var(--muted)}@media(max-width:720px){.check-results{grid-template-columns:1fr}.checker-input{flex-direction:column}.checker-input button{width:100%}.check-wide{grid-column:auto}}
+</style>
+
+</BaseLayout>

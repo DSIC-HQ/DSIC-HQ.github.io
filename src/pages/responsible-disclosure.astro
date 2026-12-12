@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Responsible Disclosure" active="disclosure" description="DSIC guidance on responsible vulnerability disclosure and coordinated communication.">
+  <section class="page-hero"><div class="container" data-reveal><span class="eyebrow">Security / Disclosure</span><h1>Responsible disclosure.</h1><p>DSIC supports careful, good-faith communication about security weaknesses. This guidance is intended to reduce risk to users, service owners, and the wider public.</p></div></section>
+  <section class="content-section"><div class="container"><div class="prose" data-reveal>
+    <h2>Before reporting</h2><ul><li>Only assess systems that you own or for which you have explicit, written authorization.</li><li>Do not access, modify, delete, or disclose other people's data.</li><li>Avoid actions that could interrupt a service, degrade availability, or affect third parties.</li><li>Stop if you encounter sensitive information or an unexpected impact.</li></ul>
+    <h2>What a useful report contains</h2><p>A concise description of the affected service, the potential security concern, its observed impact, the date of observation, and a safe way to contact the reporter. Do not include passwords, personal records, or unnecessary sensitive data.</p>
+    <h2>Coordinated communication</h2><p>Where an owner or maintainer has a published security contact or disclosure process, use that channel first and follow its rules. Allow the responsible organization reasonable time to assess and address the issue before making any public statement. Do not threaten, demand payment, or publish details that could enable abuse.</p>
+    <h2>DSIC service status</h2><p>DSIC is not currently operating a vulnerability intake or coordinated disclosure desk. The website's forms are demonstrational and do not deliver submissions. Do not send sensitive vulnerability details through this website.</p>
+  </div></div></section>
+</BaseLayout>

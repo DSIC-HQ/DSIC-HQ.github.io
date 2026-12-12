@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const stages = [
+  { n: "01", title: "Understand", desc: "Study real defensive needs and publicly documented digital threats." },
+  { n: "02", title: "Research & build", desc: "Turn findings into technical publications, open-source tools, and practical guidance." },
+  { n: "03", title: "Support responsibly", desc: "Develop carefully scoped, authorized defensive programmes with privacy safeguards." },
+  { n: "04", title: "Learn & improve", desc: "Evaluate outcomes, publish lessons where appropriate, and refine methods." },
+];
+---
+<BaseLayout title="Mission & Scope" active="mission" description="DSIC's mission, vision, strategic goals, programme model, and operating boundaries.">
+  <section class="page-hero"><div class="container" data-reveal><span class="eyebrow">Mission &amp; Scope</span><h1>From security knowledge to responsible digital protection.</h1><p>Our mission, vision, and programme model explain what DSIC intends to achieve, how its work is organized, and where its responsibilities begin and end.</p></div></section>
+  <section class="content-section"><div class="container">
+    <div class="mission-intro two-column"><article class="panel" data-reveal><span class="eyebrow">Our vision</span><h2>A more secure and informed digital environment.</h2><p>We envision a digital environment where people and organizations can access practical security knowledge, responsible tools, and clearer pathways for addressing digital risks.</p></article><article class="panel" data-reveal><span class="eyebrow">Our mission</span><h2>Research, build, explain, and support.</h2><p>DSIC aims to strengthen digital security through independent research, open-source development, responsible analysis, and carefully governed defensive initiatives.</p></article></div>
+    <div class="section-heading" data-reveal><span class="eyebrow">Programme model</span><h2>How the programme fits together</h2><p>A continuous cycle: understand a problem, develop useful knowledge and tools, support authorized defensive work, and improve through evaluation.</p></div>
+    <div class="mission-flow" aria-label="DSIC programme cycle">
+      {stages.map((stage, i) => <article class="mission-stage" data-reveal><span class="stage-number">{stage.n}</span><h3>{stage.title}</h3><p>{stage.desc}</p></article>)}
+    </div>
+    <div class="section-heading" data-reveal><span class="eyebrow">Strategic goals</span><h2>What we are working toward</h2></div>
+    <div class="goal-grid">
+      <article class="panel" data-reveal><h3>01 · Publish useful research</h3><p>Produce clear technical articles, research notes, and evidence-based analysis of publicly documented security incidents.</p></article>
+      <article class="panel" data-reveal><h3>02 · Develop open tools</h3><p>Create and maintain practical open-source security software with documentation, safe defaults, and transparent limitations.</p></article>
+      <article class="panel" data-reveal><h3>03 · Encourage responsible reporting</h3><p>Define safe, privacy-conscious processes for receiving reports and communicating with relevant, verified parties.</p></article>
+      <article class="panel" data-reveal><h3>04 · Support authorized defence</h3><p>Explore low-impact monitoring and scoped website assessments only with appropriate authorization and safeguards.</p></article>
+      <article class="panel" data-reveal><h3>05 · Build public understanding</h3><p>Make security concepts, risks, and defensive practices easier to understand through accessible public information.</p></article>
+      <article class="panel" data-reveal><h3>06 · Maintain accountability</h3><p>Document scope, limitations, privacy practices, and decision-making; review programmes before operational launch.</p></article>
+    </div>
+    <div class="section-heading" data-reveal><span class="eyebrow">Scope and boundaries</span><h2>What DSIC does — and does not do</h2></div>
+    <div class="two-column"><article class="panel scope-panel" data-reveal><h3>Within our intended scope</h3><ul><li>Open-source cybersecurity tools and technical publications</li><li>Analysis based on public, verifiable information</li><li>Passive, low-impact observations where authorized and properly scoped</li><li>Security assessments explicitly authorized by the system owner</li><li>Responsible notification and privacy-conscious handling of reports</li></ul></article><article class="panel scope-panel" data-reveal><h3>Outside our authority</h3><ul><li>Law enforcement, regulation, or emergency response</li><li>Accessing or testing systems without authorization</li><li>Intrusive actions, exploitation, or disruption of third-party services</li><li>Compelling disclosure, investigation, or remediation</li><li>Guaranteeing that a website or service is secure</li></ul></article></div>
+    <div class="status-note"><strong>Current status:</strong> DSIC is an independent initiative in development. The service programmes described here are plans, not active operational services. No submissions made through website preview forms are received or processed. Any future programme will require defined authorization, privacy safeguards, documented procedures, and appropriate review before launch.</div>
+  </div></section>
+</BaseLayout>
+<style>
+.mission-intro{margin-bottom:76px}.mission-intro h2{font:700 clamp(25px,3vw,36px)/1.25 var(--font-display);margin:16px 0}.mission-intro p,.mission-stage p,.goal-grid p,.scope-panel li{color:var(--muted);line-height:1.85}.section-heading{max-width:760px;margin:70px 0 28px}.section-heading h2{font:700 clamp(30px,4vw,44px)/1.2 var(--font-display);margin:12px 0}.section-heading p{color:var(--muted);line-height:1.8}.mission-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}.mission-stage{position:relative;padding:25px 22px;border:1px solid var(--border);border-radius:16px;background:var(--surface);min-height:190px}.stage-number{font:700 13px var(--font-display);color:var(--blue-500);letter-spacing:.12em}.mission-stage h3{font:700 20px var(--font-display);margin:22px 0 8px}.mission-stage p{font-size:13px;margin:0}.goal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.goal-grid .panel h3{font-size:17px;line-height:1.5}.goal-grid .panel p{font-size:13px}.scope-panel h3{margin-top:0}.scope-panel ul{padding-left:20px}.scope-panel li{margin:9px 0;font-size:14px}html[dir="rtl"] .scope-panel ul{padding-left:0;padding-right:20px}@media(max-width:850px){.mission-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.mission-intro,.mission-flow,.goal-grid{grid-template-columns:1fr}.mission-stage{min-height:0}.section-heading{margin-top:52px}}
+</style>

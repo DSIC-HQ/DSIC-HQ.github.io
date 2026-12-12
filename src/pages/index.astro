@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+---
+<BaseLayout title="Digital Protection & Cybersecurity Services" active="home" description="DSIC is an independent cybersecurity initiative focused on digital protection, incident review, authorized website security assessments, research, and security products.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div data-reveal>
+        <span class="eyebrow">Digital Security Investigation Center</span>
+        <h1>Digital security.<br /><span>Clearer protection.</span></h1>
+        <p class="hero-copy">DSIC is an independent cybersecurity initiative developing practical pathways for digital protection, incident review, and authorized security assessment — supported by research, technical publications, and security engineering.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href={`${import.meta.env.BASE_URL}services`}>Explore services <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href={`${import.meta.env.BASE_URL}about`}>About DSIC</a>
+        </div>
+        <p class="small-muted" style="margin-top:18px">Service pathways are currently in development and are not yet operational.</p>
+      </div>
+      <div class="hero-visual" aria-label="DSIC official emblem" data-reveal>
+        <div class="hero-emblem-wrap" data-emblem-tilt><img class="hero-emblem" src={`${import.meta.env.BASE_URL}images/DSIC_LOGO.png`} alt="DSIC — Digital Security Investigation Center" draggable="false" /></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div><span class="eyebrow">Core service areas</span><h2>Built around practical needs.</h2></div>
+        <p>DSIC is developing a defined set of defensive and review pathways. Each service will operate within clear authorization, privacy, and scope requirements.</p>
+      </div>
+      <div class="card-grid">
+        <article class="info-card" data-reveal><div class="service-icon"><Icon name="file-warning" /></div><span class="card-index">01 / INCIDENT REVIEW</span><h3>Digital incident reports</h3><p>A planned intake and initial-review pathway for reports involving suspected online fraud, impersonation, account compromise, abuse, and related digital incidents.</p><a class="text-link" href={`${import.meta.env.BASE_URL}report`}>View reporting pathway ↗</a></article>
+        <article class="info-card" data-reveal><div class="service-icon"><Icon name="shield-check" /></div><span class="card-index">02 / DIGITAL PROTECTION</span><h3>Protected Domain Program</h3><p>A planned low-impact monitoring programme for eligible websites, focused on public availability and service-health signals.</p><a class="text-link" href={`${import.meta.env.BASE_URL}protection-request`}>Explore the programme ↗</a></article>
+        <article class="info-card" data-reveal><div class="service-icon"><Icon name="scan-search" /></div><span class="card-index">03 / AUTHORIZED REVIEW</span><h3>Website security assessment</h3><p>A planned request pathway for website owners seeking a documented, authorized defensive security review.</p><a class="text-link" href={`${import.meta.env.BASE_URL}security-review`}>Assessment information ↗</a></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading" data-reveal><div><span class="eyebrow">Research & engineering</span><h2>Evidence-led technical work.</h2></div><p>Research, open-source development, and public analysis support DSIC's long-term contribution to a more secure digital environment.</p></div>
+      <div class="two-column">
+        <article class="panel" data-reveal><h3>Research and publications</h3><p>Technical articles, research reports, and documentation are prepared for publication following review and approval.</p><a class="text-link" href={`${import.meta.env.BASE_URL}publications`}>Publication archive ↗</a></article>
+        <article class="panel" data-reveal><h3>Security products and tools</h3><p>DSIC aims to develop useful software and open-source tools that support responsible cybersecurity research and defensive workflows.</p><a class="text-link" href="https://github.com/DSIC-HQ" target="_blank" rel="noreferrer">GitHub organization ↗</a></article>
+      </div>
+    </div>
+  </section>
+  <section class="section section-muted"><div class="container"><div class="statement" data-reveal><h2>Independent in structure. <span>Responsible in practice.</span></h2><div class="statement-mark" aria-hidden="true">DSIC</div></div></div></section>
+</BaseLayout>
+<script>
+  const emblem = document.querySelector("[data-emblem-tilt]");
+  const hero = document.querySelector(".hero-visual");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (emblem && hero && finePointer.matches && !reducedMotion.matches) {
+    const maxTilt = 12;
+    hero.addEventListener("pointermove", (event) => {
+      const bounds = hero.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      emblem.style.setProperty("--pointer-rotate-y", `${((x - 0.5) * maxTilt * 2).toFixed(2)}deg`);
+      emblem.style.setProperty("--pointer-rotate-x", `${((0.5 - y) * maxTilt).toFixed(2)}deg`);
+    });
+    hero.addEventListener("pointerleave", () => {
+      emblem.style.setProperty("--pointer-rotate-y", "0deg");
+      emblem.style.setProperty("--pointer-rotate-x", "0deg");
+    });
+  }
+</script>

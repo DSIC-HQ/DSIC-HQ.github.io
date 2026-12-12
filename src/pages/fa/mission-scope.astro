@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const stages = [
+  { n: "۰۱", title: "شناخت مسئله", desc: "شناخت نیازهای واقعی دفاعی و مطالعه تهدیدهای دیجیتالِ مستندشده به‌صورت عمومی." },
+  { n: "۰۲", title: "پژوهش و توسعه", desc: "تبدیل یافته‌ها به محتوای فنی، ابزارهای متن‌باز و راهنمای کاربردی." },
+  { n: "۰۳", title: "حمایت مسئولانه", desc: "توسعه برنامه‌های دفاعیِ دارای محدوده مشخص، مجوز معتبر و ملاحظات حریم خصوصی." },
+  { n: "۰۴", title: "یادگیری و بهبود", desc: "ارزیابی نتایج، انتشار آموخته‌ها در صورت لزوم و اصلاح روش‌ها." },
+];
+---
+<BaseLayout lang="fa" title="مأموریت و محدوده فعالیت" active="mission" description="مأموریت، چشم‌انداز، اهداف راهبردی، مدل برنامه‌ها و محدوده مسئولیت‌های DSIC.">
+  <section class="page-hero"><div class="container" data-reveal><span class="eyebrow">مأموریت و محدوده فعالیت</span><h1>از دانش امنیتی تا حفاظت مسئولانه از فضای دیجیتال.</h1><p>مأموریت، چشم‌انداز و مدل برنامه‌های DSIC مشخص می‌کنند که این ابتکار چه اهدافی را دنبال می‌کند، فعالیت‌هایش چگونه سازمان‌دهی می‌شوند و مرز مسئولیت‌های آن کجاست.</p></div></section>
+  <section class="content-section"><div class="container">
+    <div class="mission-intro two-column"><article class="panel" data-reveal><span class="eyebrow">چشم‌انداز ما</span><h2>محیطی دیجیتال امن‌تر و آگاهانه‌تر.</h2><p>چشم‌انداز ما محیطی دیجیتال است که در آن افراد و سازمان‌ها به دانش کاربردی امنیت، ابزارهای مسئولانه و مسیرهای روشن‌تری برای مواجهه با ریسک‌های دیجیتال دسترسی داشته باشند.</p></article><article class="panel" data-reveal><span class="eyebrow">مأموریت ما</span><h2>پژوهش، توسعه، آگاهی‌رسانی و حمایت.</h2><p>DSIC در پی تقویت امنیت دیجیتال از طریق پژوهش مستقل، توسعه متن‌باز، تحلیل مسئولانه و ابتکارهای دفاعی با چارچوب و نظارت مشخص است.</p></article></div>
+    <div class="section-heading" data-reveal><span class="eyebrow">مدل برنامه‌ها</span><h2>اجزای برنامه چگونه به هم متصل می‌شوند؟</h2><p>یک چرخه پیوسته: شناخت مسئله، تولید دانش و ابزار مفید، پشتیبانی از فعالیت دفاعیِ مجاز و بهبود بر اساس ارزیابی نتایج.</p></div>
+    <div class="mission-flow" aria-label="چرخه برنامه‌های DSIC">{stages.map((stage) => <article class="mission-stage" data-reveal><span class="stage-number">{stage.n}</span><h3>{stage.title}</h3><p>{stage.desc}</p></article>)}</div>
+    <div class="section-heading" data-reveal><span class="eyebrow">اهداف راهبردی</span><h2>برای دستیابی به چه چیزهایی تلاش می‌کنیم؟</h2></div>
+    <div class="goal-grid">
+      <article class="panel" data-reveal><h3>۰۱ · انتشار پژوهش کاربردی</h3><p>تولید مقالات فنی، یادداشت‌های پژوهشی و تحلیل مستند رخدادهای امنیتی که اطلاعات آن‌ها به‌صورت عمومی منتشر شده است.</p></article>
+      <article class="panel" data-reveal><h3>۰۲ · توسعه ابزارهای متن‌باز</h3><p>ساخت و نگهداری نرم‌افزارهای کاربردی امنیتی همراه با مستندات، تنظیمات پیش‌فرض ایمن و بیان محدودیت‌ها.</p></article>
+      <article class="panel" data-reveal><h3>۰۳ · ترویج گزارش‌دهی مسئولانه</h3><p>تعریف فرایندهایی ایمن و متناسب با حریم خصوصی برای دریافت گزارش و ارتباط با طرف‌های مرتبط و احرازشده.</p></article>
+      <article class="panel" data-reveal><h3>۰۴ · پشتیبانی از دفاع مجاز</h3><p>بررسی امکان پایش کم‌اثر و ارزیابی محدود وب‌سایت‌ها، صرفاً با مجوز مناسب و تدابیر حفاظتی لازم.</p></article>
+      <article class="panel" data-reveal><h3>۰۵ · افزایش آگاهی عمومی</h3><p>قابل‌فهم‌تر کردن مفاهیم امنیتی، ریسک‌ها و روش‌های دفاعی از طریق محتوای عمومی و دسترس‌پذیر.</p></article>
+      <article class="panel" data-reveal><h3>۰۶ · حفظ پاسخ‌گویی</h3><p>مستندسازی محدوده، محدودیت‌ها، رویه‌های حریم خصوصی و تصمیم‌ها؛ و بازبینی برنامه‌ها پیش از آغاز فعالیت عملیاتی.</p></article>
+    </div>
+    <div class="section-heading" data-reveal><span class="eyebrow">محدوده و مرزها</span><h2>DSIC چه کارهایی انجام می‌دهد و چه اختیاراتی ندارد؟</h2></div>
+    <div class="two-column"><article class="panel scope-panel" data-reveal><h3>در محدوده فعالیت موردنظر</h3><ul><li>توسعه ابزارهای متن‌باز و انتشار محتوای فنی امنیت سایبری</li><li>تحلیل مبتنی بر اطلاعات عمومی و قابل راستی‌آزمایی</li><li>مشاهدات غیرفعال و کم‌اثر، در صورت وجود مجوز و محدوده مشخص</li><li>ارزیابی امنیتی با مجوز صریح مالک سامانه</li><li>اطلاع‌رسانی مسئولانه و رسیدگی به گزارش‌ها با رعایت حریم خصوصی</li></ul></article><article class="panel scope-panel" data-reveal><h3>خارج از اختیارات و محدوده</h3><ul><li>اجرای قانون، تنظیم‌گری یا واکنش اضطراری</li><li>دسترسی یا آزمایش سامانه‌ها بدون مجوز</li><li>اقدامات تهاجمی، بهره‌برداری از آسیب‌پذیری یا ایجاد اختلال در خدمات دیگران</li><li>الزام اشخاص به افشا، تحقیق یا اصلاح سامانه</li><li>تضمین امنیت کامل یک وب‌سایت یا سرویس</li></ul></article></div>
+    <div class="status-note"><strong>وضعیت فعلی:</strong> DSIC یک ابتکار مستقل در حال توسعه است. برنامه‌های خدماتی معرفی‌شده در این صفحه طرح‌های آینده هستند و هنوز به‌صورت عملیاتی ارائه نمی‌شوند. اطلاعات واردشده در فرم‌های نمایشی وب‌سایت دریافت یا پردازش نمی‌شود. راه‌اندازی هر برنامه در آینده مستلزم تعیین مجوز، حفاظت از حریم خصوصی، رویه‌های مستند و بازبینی مناسب خواهد بود.</div>
+  </div></section>
+</BaseLayout>
+<style>
+.mission-intro{margin-bottom:76px}.mission-intro h2{font:700 clamp(25px,3vw,36px)/1.6 var(--font-display);margin:16px 0}.mission-intro p,.mission-stage p,.goal-grid p,.scope-panel li{color:var(--muted);line-height:2}.section-heading{max-width:760px;margin:70px 0 28px}.section-heading h2{font:700 clamp(30px,4vw,44px)/1.6 var(--font-display);margin:12px 0}.section-heading p{color:var(--muted);line-height:2}.mission-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.mission-stage{padding:25px 22px;border:1px solid var(--border);border-radius:16px;background:var(--surface);min-height:190px}.stage-number{font:700 13px var(--font-display);color:var(--blue-500);letter-spacing:.12em}.mission-stage h3{font:700 20px var(--font-display);margin:22px 0 8px}.mission-stage p{font-size:13px;margin:0}.goal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.goal-grid .panel h3{font-size:17px;line-height:1.8}.goal-grid .panel p{font-size:13px}.scope-panel h3{margin-top:0}.scope-panel ul{padding-right:20px}.scope-panel li{margin:9px 0;font-size:14px}@media(max-width:850px){.mission-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.mission-intro,.mission-flow,.goal-grid{grid-template-columns:1fr}.mission-stage{min-height:0}.section-heading{margin-top:52px}}
+</style>

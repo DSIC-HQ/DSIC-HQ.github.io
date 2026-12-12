@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Digital Incident Reports" active="report" description="Submit a digital incident report to DSIC for initial review.">
+  <section class="page-hero"><div class="container" data-reveal><span class="eyebrow">Services / Incident reporting</span><h1>Digital Incident Reports.</h1><p>DSIC is developing a structured pathway for receiving and conducting an initial review of reports concerning suspected online fraud, impersonation, extortion, abuse, threats, account compromise, and related digital incidents.</p></div></section>
+  <section class="content-section"><div class="container form-layout">
+    <aside class="form-aside"><div class="notice notice-warning"><strong>Operational Intake</strong><p>Reports are transmitted securely to DSIC and stored for initial review. Do not submit passwords or secret keys.</p></div><h2>Before preparing a report</h2><ul class="safe-list"><li>Do not include passwords, one-time codes, recovery codes, or payment-card security codes.</li><li>Do not upload identity documents or private conversations here.</li><li>For immediate danger or an active crime, contact the appropriate official or emergency service.</li><li>A future submission to DSIC would not constitute a formal police complaint and would not guarantee investigation, enforcement action, or recovery of funds or accounts.</li></ul></aside>
+    <form class="request-form" data-live-form data-kind="report">
+      <div class="form-heading"><span class="eyebrow">Planned intake form</span><h2>Incident overview</h2><p>Provide accurate, non-sensitive details regarding the suspected digital security incident.</p></div>
+      <label>Type of concern<select name="category" required><option value="">Select a category</option><option>Online fraud or scam</option><option>Extortion or blackmail</option><option>Threats or harassment</option><option>Impersonation</option><option>Account compromise</option><option>Website or service abuse</option><option>Other digital-security concern</option></select></label><label data-category-extra hidden style="display:none">Category-specific details (optional)<textarea name="category_specific_details" rows="3" maxlength="900" placeholder="Add only details relevant to the selected category. Do not include passwords, private messages, or personal documents."></textarea></label>
+      <label>Brief summary<textarea name="summary" rows="5" maxlength="1200" placeholder="In a future operational form, provide a short, non-sensitive summary." required></textarea><small>Do not include secrets, credentials, or unnecessary identifying information.</small></label>
+      <label>Incident subtype<select name="incident_type" required><option value="">Select subtype</option><option>Phishing / fake website</option><option>Financial scam / payment fraud</option><option>Account takeover</option><option>Identity impersonation</option><option>Harassment / threatening messages</option><option>Data exposure concern</option><option>Malicious website or content</option><option>Other</option></select></label><label>Severity<select name="severity" required><option value="">Select severity</option><option value="low">Low — informational concern</option><option value="medium">Medium — limited impact</option><option value="high">High — ongoing or significant impact</option><option value="critical">Critical — immediate safety or widespread impact</option></select></label><label>Platform or service involved<input name="platform" maxlength="160" placeholder="Website, social network, email provider, app…" /></label><label>Approximate incident date<input type="date" name="incident_date" /></label><label>Is the issue ongoing?<select name="ongoing"><option value="unknown">Not sure</option><option value="yes">Yes</option><option value="no">No, it has stopped</option></select></label><label>Evidence available<select name="evidence_type"><option value="none">No evidence prepared</option><option>Public URL(s) only</option><option>Redacted screenshots</option><option>Non-sensitive case reference</option><option>Other non-sensitive material</option></select></label><label>Actions already taken <span class="optional">(optional)</span><textarea name="actions_taken" rows="3" maxlength="800"></textarea></label><label>Additional context <span class="optional">(optional)</span><textarea name="additional_context" rows="3" maxlength="1000"></textarea></label>
+<label>Preferred contact email <span class="required">(required)</span><input type="email" name="email" placeholder="name@example.com" autocomplete="email" required maxlength="254" /></label>
+      <label class="check-row"><input type="checkbox" required /> I confirm the information provided is accurate to the best of my knowledge and contains no secret credentials.</label>
+      <button class="button button-primary" type="submit">Submit Incident Report <span aria-hidden="true">↗</span></button>
+      <p class="form-result" data-form-result role="status" aria-live="polite"></p>
+    </form>
+  </div></section>
+  <script is:inline>
+const category=document.querySelector('[name=category]');const categoryExtra=document.querySelector('[data-category-extra]');if(category&&categoryExtra){const updateCategory=()=>{categoryExtra.hidden=!category.value;categoryExtra.style.display=category.value?'grid':'none'};category.addEventListener('change',updateCategory);document.querySelector('[data-live-form]')?.addEventListener('reset',()=>setTimeout(updateCategory,0));updateCategory();}
+document.querySelectorAll('[data-live-form]').forEach(form => {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const result = form.querySelector('[data-form-result]');
+    if (result) result.textContent = 'Preview only — this form is not operational.';
+  });
+});
+</script>
+</BaseLayout>

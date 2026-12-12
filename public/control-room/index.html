@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071321"><title>DSIC Control Room</title>
+<script src="../config.js"></script>
+<style>
+@font-face{font-family:Vazirmatn;src:url('/fonts/Vazirmatn-400.woff2')}@font-face{font-family:Vazirmatn;src:url('/fonts/Vazirmatn-500.woff2');font-weight:500}@font-face{font-family:Vazirmatn;src:url('/fonts/Vazirmatn-600.woff2');font-weight:600}@font-face{font-family:Vazirmatn;src:url('/fonts/Vazirmatn-700.woff2');font-weight:700}
+:root{font-family:Inter,Vazirmatn,system-ui,sans-serif;color-scheme:dark;--bg:#071321;--side:#091a2c;--panel:#0d2033;--panel2:#112940;--line:#20384e;--text:#eaf0f5;--muted:#91a4b7;--accent:#a9bfd3;--good:#78b99c;--warn:#d7b477;--bad:#d58e8e;--shadow:0 18px 60px #0003}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#18324a 0,transparent 42%),var(--bg);color:var(--text);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(450px,100%);background:#0b1c2d;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow)}.login-brand{display:flex;align-items:center;gap:14px;margin-bottom:24px}.login-brand img{width:54px;height:54px;object-fit:contain}.login-brand strong{display:block;font-size:20px;letter-spacing:2px}.login-brand small{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700;text-transform:uppercase}.login-card h1{font-size:24px;margin:8px 0}.muted{color:var(--muted)}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;color:#bdcbd7}.field input,.field select,.field textarea{width:100%;background:#071321;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text);outline:none;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#8ba9c4}.primary{border:0;border-radius:10px;background:#c1d1df;color:#0a1a2a;font-weight:700;padding:11px 18px}.wide{width:100%;margin-top:8px}.notice{border:1px solid #6b5837;background:#2a2419;color:#e0c99e;border-radius:10px;padding:12px;font-size:12px;line-height:1.8;margin-top:16px}.shell{display:grid;grid-template-columns:255px 1fr;min-height:100vh}.sidebar{background:linear-gradient(180deg,#091a2c,#071321);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;gap:12px;align-items:center;padding:4px 10px 22px;border-bottom:1px solid var(--line)}.brand img{width:42px;height:42px;object-fit:contain}.brand strong{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.nav-label{font-size:10px;color:#71869a;letter-spacing:1.7px;padding:20px 12px 8px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;background:transparent;color:#a9bac9;padding:11px 12px;border-radius:9px;font-size:13px}.nav button:hover,.nav button.active{background:#142c42;border-color:#25435c;color:#f2f6f9}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:16px}.user{display:flex;align-items:center;gap:10px;padding:10px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#233d55;color:#dce7ef;font-weight:700}.user small{display:block;color:var(--muted);font-size:11px}.main{min-width:0}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#071321b8;backdrop-filter:blur(14px)}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--text);font-weight:600}.top-actions{display:flex;gap:9px;align-items:center}.ghost{border:1px solid var(--line);background:#0c2032;color:var(--text);padding:8px 12px;border-radius:9px;font-size:12px}.ghost:hover{border-color:#7898b4;background:#142c42}.danger-btn{border:1px solid #704747;background:#321f25;color:#efb6b6;padding:6px 10px;border-radius:8px;font-size:11px}.content{padding:28px;max-width:1440px;margin:auto}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat,.panel{background:linear-gradient(145deg,#0e2235,#0a1b2b);border:1px solid var(--line);border-radius:14px;padding:18px}.stat strong{display:block;font-size:28px;margin:10px 0 2px}.panel{margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.panel h2{font-size:15px;margin:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{background:#071321;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th{text-align:left;color:#8298ab;font-size:11px;padding:10px 8px;border-bottom:1px solid var(--line)}td{font-size:12px;padding:12px 8px;border-bottom:1px solid #1b3043;color:#c9d5df;vertical-align:top}.status{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:20px;font-size:11px;background:#182d3e;color:#bdcbd7}.status.pending{color:var(--warn);background:#332b1d}.status.review{color:#a9c2db;background:#1b3044}.status.closed{color:var(--good);background:#1b302b}.status.rejected{color:var(--bad);background:#321f25}.section-view{display:none}.section-view.active{display:block}.modal-backdrop{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:20px;z-index:50}.modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:#0b1c2d;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}.kv-grid{display:grid;grid-template-columns:160px 1fr;gap:8px 14px;font-size:12px;margin:14px 0;padding:14px;background:#071321;border:1px solid var(--line);border-radius:12px}.kv-grid b{color:var(--muted)}
+html[dir=rtl] body{font-family:Vazirmatn,system-ui,sans-serif}html[dir=rtl] .sidebar{border-right:0;border-left:1px solid var(--line)}html[dir=rtl] th{text-align:right}html[dir=rtl] .nav button{text-align:right}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto}}
+</style>
+</head>
+<body>
+<section id="login" class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="../images/DSIC_LOGO.png" alt="DSIC">
+      <div><strong>DSIC</strong><small data-en="Control Room" data-fa="اتاق مدیریت">Control Room</small></div>
+    </div>
+    <div class="eyebrow" data-en="RESTRICTED AREA · CONTROL ROOM" data-fa="بخش محدود · اتاق مدیریت">RESTRICTED AREA · CONTROL ROOM</div>
+    <h1 data-en="Administrator access" data-fa="ورود مدیر سیستم">Administrator access</h1>
+    <p class="muted" style="font-size:12px;margin:4px 0 12px">Endpoint: <code id="endpointDisplay"></code></p>
+    <form id="loginForm">
+      <div class="field">
+        <label for="username" data-en="Username" data-fa="نام کاربری">Username</label>
+        <input id="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password" data-en="Password" data-fa="گذرواژه">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="primary wide" id="loginBtn" type="submit" data-en="Sign in" data-fa="ورود">Sign in</button>
+    </form>
+    <div class="notice" id="loginNotice" data-en="Sign in with your PostgreSQL administrator credentials." data-fa="با نام کاربری و گذرواژه مدیر وارد شوید.">Sign in with your PostgreSQL administrator credentials.</div>
+    <button class="ghost" style="margin-top:12px;width:100%" id="langLogin">فارسی</button>
+  </div>
+</section>
+
+<div id="app" class="shell hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="../images/DSIC_LOGO.png" alt="DSIC">
+      <div><strong>DSIC</strong><small>CONTROL ROOM v4</small></div>
+    </div>
+    <div class="nav-label" data-en="MANAGEMENT" data-fa="مدیریت">MANAGEMENT</div>
+    <nav class="nav">
+      <button class="active" data-tab="overview" data-en="Overview" data-fa="نمای کلی">Overview</button>
+      <button data-tab="submissions" data-en="Submissions" data-fa="درخواست‌ها و گزارش‌ها">Submissions</button>
+      <button data-tab="publishing" data-en="Publications & Updates" data-fa="انتشار مطالب و اطلاعیه‌ها">Publications & Updates</button>
+      <button data-tab="admins" class="hidden" id="navAdminsBtn" data-en="Administrators" data-fa="مدیریت مدیران">Administrators</button>
+      <button data-tab="security" data-en="Sessions & Password" data-fa="نشست‌ها و امنیت حساب">Sessions & Password</button>
+      <button data-tab="logs" data-en="Activity Logs" data-fa="گزارش فعالیت‌ها">Activity Logs</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="user">
+        <div class="avatar">A</div>
+        <div><strong id="adminName">Admin</strong><small id="adminRole">Administrator</small></div>
+      </div>
+      <button class="ghost wide" id="logoutBtn" data-en="Sign out" data-fa="خروج">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">DSIC / <b id="crumbTitle">Overview</b></div>
+      <div class="top-actions">
+        <button class="ghost" id="refreshBtn" data-en="Refresh" data-fa="بروزرسانی">Refresh</button>
+        <button class="ghost" id="langApp">فارسی</button>
+        <a class="ghost" href="../index.html" style="text-decoration:none" data-en="Public Site ↗" data-fa="سایت اصلی ↗">Public Site ↗</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- OVERVIEW -->
+      <div id="tab-overview" class="section-view active">
+        <div class="stats">
+          <div class="stat"><span class="muted" data-en="Total Submissions" data-fa="کل درخواست‌ها">Total Submissions</span><strong id="stTotal">0</strong></div>
+          <div class="stat"><span class="muted" data-en="Pending Review" data-fa="در انتظار بررسی">Pending Review</span><strong id="stPending">0</strong></div>
+          <div class="stat"><span class="muted" data-en="Published Items" data-fa="مطالب منتشرشده">Published Items</span><strong id="stContent">0</strong></div>
+          <div class="stat"><span class="muted" data-en="Audit Events" data-fa="رویدادهای ثبت‌شده">Audit Events</span><strong id="stLogs">0</strong></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2 data-en="Recent Submissions" data-fa="آخرین درخواست‌ها">Recent Submissions</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Type</th><th>Title / Target</th><th>Email</th><th>Status</th><th>Created</th><th>Updated</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- SUBMISSIONS -->
+      <div id="tab-submissions" class="section-view">
+        <div class="panel">
+          <div class="panel-head"><h2 data-en="Incoming Requests & Reports" data-fa="درخواست‌ها و گزارش‌های دریافتی">Incoming Requests & Reports</h2></div>
+          <div class="toolbar">
+            <input id="subSearch" placeholder="Search ID, title, email...">
+            <select id="subKindFilter">
+              <option value="">All Types</option>
+              <option value="report">Incident Reports</option>
+              <option value="domain">Protected Domains</option>
+              <option value="security_review">Security Reviews</option>
+            </select>
+            <select id="subStatusFilter">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="review">In Review</option>
+              <option value="closed">Closed</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <button class="ghost" id="applyFilterBtn">Filter</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Type</th><th>Title / Target</th><th>Email</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody id="allSubBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- PUBLISHING -->
+      <div id="tab-publishing" class="section-view">
+        <div class="panel">
+          <div class="panel-head"><h2 id="pubFormHeading" data-en="Publish New Update or Publication" data-fa="انتشار اطلاعیه یا مقاله جدید">Publish New Update or Publication</h2></div>
+          <form id="pubForm">
+            <input type="hidden" id="pubEditId" value="">
+            <div class="field"><label>Type</label><select id="pubKind"><option value="update">Update (اطلاعیه)</option><option value="publication">Publication (انتشارات)</option></select></div>
+            <div class="field"><label>Language</label><select id="pubLang"><option value="all">Both (EN & FA)</option><option value="en">English</option><option value="fa">فارسی</option></select></div>
+            <div class="field"><label>Tag</label><input id="pubTag" value="Official" required></div>
+            <div class="field"><label>Title</label><input id="pubTitle" required></div>
+            <div class="field"><label>Summary / Content</label><textarea id="pubSummary" rows="4" required></textarea></div>
+            <div style="display:flex;gap:10px">
+              <button class="primary" type="submit" id="pubSubmitBtn">Publish Now</button>
+              <button class="ghost hidden" type="button" id="pubCancelEditBtn">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2 data-en="Published Items" data-fa="مطالب منتشرشده">Published Items</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Type</th><th>Lang</th><th>Title</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="contentBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- ADMINISTRATORS (SUPERADMIN) -->
+      <div id="tab-admins" class="section-view">
+        <div class="panel">
+          <div class="panel-head"><h2 data-en="Create Administrator Account" data-fa="ایجاد حساب مدیر جدید">Create Administrator Account</h2></div>
+          <form id="createAdminForm" style="max-width:460px">
+            <div class="field"><label>Username</label><input id="newAdmUser" pattern="[a-zA-Z0-9._-]{3,64}" required></div>
+            <div class="field"><label>Password (min 12 chars)</label><input id="newAdmPass" type="password" minlength="12" required></div>
+            <div class="field"><label>Role</label><select id="newAdmRole"><option value="moderator">moderator</option><option value="superadmin">superadmin</option></select></div>
+            <button class="primary" type="submit">Create Administrator</button>
+            <p id="createAdmMsg" class="muted" style="font-size:12px;margin-top:10px"></p>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2 data-en="Administrators Directory" data-fa="فهرست مدیران">Administrators Directory</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="adminsBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- SECURITY & SESSIONS -->
+      <div id="tab-security" class="section-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-en="Active & Recent Administrator Sessions" data-fa="نشست‌های فعال و اخیر مدیران">Active & Recent Administrator Sessions</h2>
+            <button class="danger-btn" id="logoutAllBtn">Revoke All My Sessions</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Session ID</th><th>Admin</th><th>IP</th><th>Created</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead><tbody id="sessionsBody"></tbody></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2 data-en="Change Administrator Password" data-fa="تغییر گذرواژه مدیر">Change Administrator Password</h2></div>
+          <form id="pwForm" style="max-width:440px">
+            <div class="field"><label>Current Password</label><input id="curPw" type="password" required></div>
+            <div class="field"><label>New Password (min 12 chars)</label><input id="newPw" type="password" minlength="12" required></div>
+            <button class="primary" type="submit">Update Password</button>
+            <p id="pwMsg" class="muted" style="font-size:12px;margin-top:10px"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- LOGS -->
+      <div id="tab-logs" class="section-view">
+        <div class="panel">
+          <div class="panel-head"><h2 data-en="System Activity Log" data-fa="گزارش فعالیت‌های سیستم">System Activity Log</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Time</th><th>Admin</th><th>Action</th><th>Detail</th></tr></thead><tbody id="logsBody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- SUBMISSION DETAIL MODAL -->
+<div id="subModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 id="modalTitle" style="margin:0;font-size:18px">Submission Details</h2>
+      <button class="ghost" id="closeModalBtn">Close ✕</button>
+    </div>
+    <div id="modalMeta" class="kv-grid"></div>
+    <div class="field">
+      <label>Update Status</label>
+      <select id="modalStatus">
+        <option value="pending">pending</option>
+        <option value="review">review</option>
+        <option value="closed">closed</option>
+        <option value="rejected">rejected</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Add Administrative Note (optional)</label>
+      <textarea id="modalNote" rows="3" placeholder="Internal review note..."></textarea>
+    </div>
+    <button class="primary" id="saveSubBtn">Save Changes</button>
+    <h3 style="font-size:14px;margin:20px 0 8px">Admin Notes</h3>
+    <div id="modalNotesList" style="font-size:12px"></div>
+    <h3 style="font-size:14px;margin:16px 0 8px">Status History</h3>
+    <div id="modalHistoryList" style="font-size:12px"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let lang = "en";
+  let currentUser = null;
+  let state = { submissions: [], content: [], logs: [], sessions: [], admins: [], currentSessionId: "" };
+  let activeSubId = null;
+
+  const getApi = () => {
+    const cfg = (window.DSIC_CONFIG && window.DSIC_CONFIG.API_BASE_URL) || window.DSIC_API_BASE || "";
+    return String(cfg).trim().replace(/\/+$/, "");
+  };
+  const getToken = () => sessionStorage.getItem("dsic_admin_token") || "";
+
+  $("endpointDisplay").textContent = getApi() || "(Not configured in public/config.js)";
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-en][data-fa]").forEach(el => { el.textContent = el.dataset[lang]; });
+    $("langLogin").textContent = lang === "en" ? "فارسی" : "English";
+    $("langApp").textContent = lang === "en" ? "فارسی" : "English";
+  }
+
+  [$("langLogin"), $("langApp")].forEach(b => b.addEventListener("click", () => {
+    lang = lang === "en" ? "fa" : "en";
+    applyLang();
+  }));
+
+  function showMsg(txt, err = false) {
+    const n = $("loginNotice");
+    n.textContent = txt;
+    n.style.borderColor = err ? "#a65b5b" : "#426b58";
+    n.style.color = err ? "#efb6b6" : "#a9d8bd";
+  }
+
+  async function apiFetch(path, opts = {}) {
+    const base = getApi();
+    if (!base) throw new Error("API_BASE_URL is not configured in public/config.js");
+    const res = await fetch(base + path, {
+      ...opts,
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + getToken(),
+        ...(opts.headers || {})
+      }
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      sessionStorage.removeItem("dsic_admin_token");
+      $("app").classList.add("hidden");
+      $("login").classList.remove("hidden");
+    }
+    if (!res.ok || data.ok === false) throw new Error(data.error || "HTTP " + res.status);
+    return data;
+  }
+
+  function esc(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function render() {
+    $("stTotal").textContent = state.submissions.length;
+    $("stPending").textContent = state.submissions.filter(s => s.status === "pending").length;
+    $("stContent").textContent = state.content.length;
+    $("stLogs").textContent = state.logs.length;
+
+    $("recentBody").innerHTML = state.submissions.slice(0, 8).map(s => `
+      <tr>
+        <td><b>${esc(s.id)}</b></td>
+        <td>${esc(s.kind)}</td>
+        <td>${esc(s.title)}</td>
+        <td>${esc(s.email)}</td>
+        <td><span class="status ${esc(s.status)}">${esc(s.status)}</span></td>
+        <td>${new Date(s.createdAt).toLocaleString()}</td>
+        <td>${new Date(s.updatedAt || s.createdAt).toLocaleString()}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="7" class="muted">No submissions yet.</td></tr>`;
+
+
+    const isSuper = currentUser && currentUser.role === "superadmin";
+    if ($("navAdminsBtn")) $("navAdminsBtn").classList.toggle("hidden", !isSuper);
+
+    if ($("adminsBody")) {
+      $("adminsBody").innerHTML = (state.admins || []).map(a => `
+        <tr>
+          <td><code>${esc(a.id)}</code></td>
+          <td><b>${esc(a.username)}</b></td>
+          <td>
+            <select onchange="window.__updAdmin('${esc(a.id)}', { role: this.value })" style="background:#071321;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px">
+              <option value="moderator" ${a.role === "moderator" ? "selected" : ""}>moderator</option>
+              <option value="superadmin" ${a.role === "superadmin" ? "selected" : ""}>superadmin</option>
+            </select>
+          </td>
+          <td><span class="status ${a.is_active ? "closed" : "rejected"}">${a.is_active ? "Active" : "Disabled"}</span></td>
+          <td>${new Date(a.updated_at || a.created_at).toLocaleString()}</td>
+          <td>
+            <button class="ghost" onclick="window.__updAdmin('${esc(a.id)}', { is_active: ${!a.is_active} })">
+              ${a.is_active ? "Disable" : "Enable"}
+            </button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" class="muted">No administrators found.</td></tr>`;
+    }
+
+
+    $("allSubBody").innerHTML = state.submissions.map(s => `
+      <tr>
+        <td><b>${esc(s.id)}</b></td>
+        <td>${esc(s.kind)}</td>
+        <td>${esc(s.title)}</td>
+        <td>${esc(s.email)}</td>
+        <td><span class="status ${esc(s.status)}">${esc(s.status)}</span></td>
+        <td>${new Date(s.createdAt).toLocaleString()}</td>
+        <td style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="ghost" onclick="window.__openSub('${esc(s.id)}')">Inspect / Edit</button>
+          ${isSuper ? `<button class="danger-btn" onclick="window.__delSub('${esc(s.id)}')">Delete</button>` : ""}
+        </td>
+      </tr>
+    `).join("") || `<tr><td colspan="7" class="muted">No matching submissions.</td></tr>`;
+
+    $("contentBody").innerHTML = state.content.map(c => `
+      <tr>
+        <td><b>${esc(c.id)}</b></td>
+        <td>${esc(c.kind)}</td>
+        <td>${esc(c.lang)}</td>
+        <td>${esc(c.title)}</td>
+        <td>${new Date(c.updatedAt || c.createdAt).toLocaleString()}</td>
+        <td style="display:flex;gap:6px">
+          <button class="ghost" onclick="window.__editContent('${esc(c.id)}')">Edit</button>
+          ${isSuper ? `<button class="danger-btn" onclick="window.__delContent('${esc(c.id)}')">Delete</button>` : ""}
+        </td>
+      </tr>
+    `).join("") || `<tr><td colspan="6" class="muted">No published items yet.</td></tr>`;
+
+    $("sessionsBody").innerHTML = state.sessions.map(ses => {
+      const revoked = Boolean(ses.revoked_at);
+      const isCur = ses.id === state.currentSessionId;
+      return `
+        <tr>
+          <td><code>${esc(ses.id)}</code> ${isCur ? "<b>(Current)</b>" : ""}</td>
+          <td>${esc(ses.username)}</td>
+          <td>${esc(ses.ip_address || "—")}</td>
+          <td>${new Date(ses.created_at).toLocaleString()}</td>
+          <td>${new Date(ses.expires_at).toLocaleString()}</td>
+          <td><span class="status ${revoked ? "rejected" : "closed"}">${revoked ? "Revoked" : "Active"}</span></td>
+          <td>${!revoked ? `<button class="danger-btn" onclick="window.__revokeSes('${esc(ses.id)}')">Revoke</button>` : "—"}</td>
+        </tr>`;
+    }).join("") || `<tr><td colspan="7" class="muted">No sessions found.</td></tr>`;
+
+    $("logsBody").innerHTML = state.logs.map(l => `
+      <tr>
+        <td>${new Date(l.time).toLocaleString()}</td>
+        <td>${esc(l.adminUsername || "system")}</td>
+        <td><b>${esc(l.action)}</b></td>
+        <td>${esc(l.detail)}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="4" class="muted">No logs yet.</td></tr>`;
+  }
+
+  async function loadAll() {
+    const params = new URLSearchParams();
+    const q = $("subSearch").value.trim();
+    const k = $("subKindFilter").value;
+    const st = $("subStatusFilter").value;
+    if (q) params.set("q", q);
+    if (k) params.set("kind", k);
+    if (st) params.set("status", st);
+
+
+    const isSuperNow = currentUser && currentUser.role === "superadmin";
+    const [ov, sesData, admData] = await Promise.all([
+      apiFetch("/api/admin/overview?" + params.toString()),
+      apiFetch("/api/admin/sessions"),
+      isSuperNow ? apiFetch("/api/admin/admins").catch(() => ({ admins: [] })) : Promise.resolve({ admins: [] })
+    ]);
+    state.admins = admData.admins || [];
+
+    state.submissions = ov.submissions || [];
+    state.content = ov.content || [];
+    state.logs = ov.logs || [];
+    state.sessions = sesData.sessions || [];
+    state.currentSessionId = sesData.currentSessionId || "";
+    render();
+  }
+
+  window.__openSub = (id) => {
+    const s = state.submissions.find(x => x.id === id);
+    if (!s) return;
+    activeSubId = id;
+    $("modalTitle").textContent = `${s.id} — ${s.title}`;
+    $("modalStatus").value = s.status;
+    $("modalNote").value = "";
+
+    const rows = [
+      ["Kind", s.kind],
+      ["Status", s.status],
+      ["Contact Email", s.email],
+      ["Created At", new Date(s.createdAt).toLocaleString()],
+      ["Last Updated", new Date(s.updatedAt || s.createdAt).toLocaleString()]
+    ];
+    for (const [k, v] of Object.entries(s.fields || {})) {
+      if (!["kind", "email"].includes(k)) rows.push([k, v]);
+    }
+    $("modalMeta").innerHTML = rows.map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join("");
+
+    const notes = Array.isArray(s.notes) ? s.notes : [];
+    $("modalNotesList").innerHTML = notes.map(n => `
+      <div style="padding:8px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:#071321">
+        <b>${esc(n.by)}</b> <small class="muted">(${new Date(n.at).toLocaleString()})</small>
+        <div style="margin-top:4px">${esc(n.text)}</div>
+      </div>
+    `).join("") || `<span class="muted">No notes recorded.</span>`;
+
+    const hist = Array.isArray(s.history) ? s.history : [];
+    $("modalHistoryList").innerHTML = hist.map(h => `
+      <div class="muted" style="padding:3px 0">${new Date(h.at).toLocaleString()} — <b>${esc(h.by)}</b>: ${esc(h.from || "new")} → <b>${esc(h.to)}</b></div>
+    `).join("") || `<span class="muted">No history.</span>`;
+
+    $("subModal").classList.remove("hidden");
+  };
+
+  $("closeModalBtn").addEventListener("click", () => $("subModal").classList.add("hidden"));
+
+  $("saveSubBtn").addEventListener("click", async () => {
+    if (!activeSubId) return;
+    await apiFetch(`/api/admin/submissions/${activeSubId}`, {
+      method: "PATCH",
+      body: JSON.stringify({
+        status: $("modalStatus").value,
+        note: $("modalNote").value
+      })
+    });
+    $("subModal").classList.add("hidden");
+    await loadAll();
+  });
+
+  window.__delSub = async (id) => {
+    if (!confirm("Delete this submission permanently from PostgreSQL?")) return;
+    await apiFetch(`/api/admin/submissions/${id}`, { method: "DELETE" });
+    await loadAll();
+  };
+
+  window.__editContent = (id) => {
+    const c = state.content.find(x => x.id === id);
+    if (!c) return;
+    $("pubEditId").value = c.id;
+    $("pubKind").value = c.kind;
+    $("pubLang").value = c.lang;
+    $("pubTag").value = c.tag;
+    $("pubTitle").value = c.title;
+    $("pubSummary").value = c.summary;
+    $("pubSubmitBtn").textContent = "Save Update";
+    $("pubCancelEditBtn").classList.remove("hidden");
+  };
+
+  $("pubCancelEditBtn").addEventListener("click", () => {
+    $("pubEditId").value = "";
+    $("pubTitle").value = "";
+    $("pubSummary").value = "";
+    $("pubSubmitBtn").textContent = "Publish Now";
+    $("pubCancelEditBtn").classList.add("hidden");
+  });
+
+  window.__delContent = async (id) => {
+    if (!confirm("Delete this published item?")) return;
+    await apiFetch(`/api/admin/content/${id}`, { method: "DELETE" });
+    await loadAll();
+  };
+
+  window.__revokeSes = async (id) => {
+    await apiFetch(`/api/admin/sessions/${id}`, { method: "DELETE" });
+    await loadAll();
+  };
+
+  $("logoutAllBtn").addEventListener("click", async () => {
+    await apiFetch("/api/auth/logout-all", { method: "POST" });
+    sessionStorage.removeItem("dsic_admin_token");
+    $("app").classList.add("hidden");
+    $("login").classList.remove("hidden");
+  });
+
+
+  window.__updAdmin = async (id, patchObj) => {
+    try {
+      await apiFetch(`/api/admin/admins/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify(patchObj)
+      });
+      await loadAll();
+    } catch (err) {
+      alert("Error: " + err.message);
+    }
+  };
+
+  if ($("createAdminForm")) {
+    $("createAdminForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("createAdmMsg").textContent = "Creating...";
+      try {
+        await apiFetch("/api/admin/admins", {
+          method: "POST",
+          body: JSON.stringify({
+            username: $("newAdmUser").value.trim(),
+            password: $("newAdmPass").value,
+            role: $("newAdmRole").value
+          })
+        });
+        $("newAdmUser").value = "";
+        $("newAdmPass").value = "";
+        $("createAdmMsg").textContent = "Administrator account created.";
+        await loadAll();
+      } catch (err) {
+        $("createAdmMsg").textContent = "Error: " + err.message;
+      }
+    });
+  }
+
+  $("pwForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    $("pwMsg").textContent = "Updating...";
+    try {
+      await apiFetch("/api/admin/change-password", {
+        method: "POST",
+        body: JSON.stringify({
+          currentPassword: $("curPw").value,
+          newPassword: $("newPw").value
+        })
+      });
+      $("curPw").value = "";
+      $("newPw").value = "";
+      $("pwMsg").textContent = "Password updated and other sessions revoked.";
+      await loadAll();
+    } catch (err) {
+      $("pwMsg").textContent = "Error: " + err.message;
+    }
+  });
+
+  document.querySelectorAll(".nav button[data-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const tab = btn.dataset.tab;
+      document.querySelectorAll(".section-view").forEach(v => v.classList.remove("active"));
+      $("tab-" + tab).classList.add("active");
+      $("crumbTitle").textContent = btn.textContent;
+    });
+  });
+
+  $("applyFilterBtn").addEventListener("click", loadAll);
+
+  $("loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const base = getApi();
+    if (!base) return showMsg("API_BASE_URL is not set in public/config.js", true);
+    const username = $("username").value.trim();
+    const password = $("password").value;
+
+    $("loginBtn").disabled = true;
+    try {
+      const res = await fetch(base + "/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.token) throw new Error(data.error || "Login failed");
+      sessionStorage.setItem("dsic_admin_token", data.token);
+      currentUser = data.user;
+      $("adminName").textContent = data.user.username;
+      $("adminRole").textContent = data.user.role;
+      $("password").value = "";
+      $("login").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      await loadAll();
+    } catch (err) {
+      showMsg("Login error: " + err.message, true);
+    } finally {
+      $("loginBtn").disabled = false;
+    }
+  });
+
+  $("pubForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const editId = $("pubEditId").value;
+    const payload = {
+      kind: $("pubKind").value,
+      lang: $("pubLang").value,
+      tag: $("pubTag").value,
+      title: $("pubTitle").value,
+      summary: $("pubSummary").value
+    };
+    if (editId) {
+      await apiFetch(`/api/admin/content/${editId}`, { method: "PATCH", body: JSON.stringify(payload) });
+      $("pubCancelEditBtn").click();
+    } else {
+      await apiFetch("/api/admin/content", { method: "POST", body: JSON.stringify(payload) });
+      $("pubTitle").value = "";
+      $("pubSummary").value = "";
+    }
+    await loadAll();
+  });
+
+  $("refreshBtn").addEventListener("click", loadAll);
+  $("logoutBtn").addEventListener("click", async () => {
+    await apiFetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    sessionStorage.removeItem("dsic_admin_token");
+    $("app").classList.add("hidden");
+    $("login").classList.remove("hidden");
+  });
+
+  if (getToken() && getApi()) {
+    apiFetch("/api/auth/me").then(d => {
+      currentUser = d.user;
+      $("adminName").textContent = d.user.username;
+      $("adminRole").textContent = d.user.role;
+      $("login").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      return loadAll();
+    }).catch(() => sessionStorage.removeItem("dsic_admin_token"));
+  }
+
+  applyLang();
+})();
+</script>
+</body></html>

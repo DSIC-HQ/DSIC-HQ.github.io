@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout lang="fa" title="بررسی عمومی امنیت و وب‌سایت" active="security-review" description="بررسی عمومی و غیرفعال دامنه یا نشانی IPv4.">
+<section class="page-hero"><div class="container" data-reveal><span class="eyebrow">خدمات / عیب‌یابی عمومی</span><h1>بررسی عمومی امنیت و وب‌سایت.</h1><p>دامنه یا نشانی IPv4 عمومی را وارد کنید تا شاخص‌های پایه و غیرتهاجمی پیکربندی و وب‌سایت بررسی شوند.</p></div></section>
+<section class="content-section"><div class="container checker-wrap"><div class="checker-intro"><div><span class="eyebrow">خدمت برنامه‌ریزی‌شده</span><h2>تحلیل یک نشانی عمومی</h2><p>بررسی DNS، دسترس‌پذیری صفحه اصلی، فراداده گواهی HTTPS/TLS، هدرهای امنیتی منتخب و شاخص‌های پایه SEO.</p></div></div><div class="checker-input"><input id="checkTarget" disabled type="text" autocomplete="url" spellcheck="false" placeholder="example.com یا 203.0.113.10" aria-label="دامنه یا IPv4 عمومی"><button class="button button-primary" id="runCheck" disabled type="button">شروع بررسی ↗</button></div><p class="checker-consent">فقط دامنه‌ها یا سرورهایی را بررسی کنید که مالک آن هستید یا مجوز بررسی آن‌ها را دارید. این ابزار فقط DNS و یک درخواست به صفحه اصلی انجام می‌دهد؛ اسکن پورت، بررسی آسیب‌پذیری، پیمایش مسیرها یا بهره‌برداری انجام نمی‌دهد.</p><div id="checkStatus" class="check-status" role="status" aria-live="polite">این خدمت در مرحله طراحی است و فعلاً هیچ بررسی‌ای انجام نمی‌دهد.</div><div id="checkResults" class="check-results" hidden></div></div>
+<div class="container form-layout" style="margin-top:36px">
+  <aside class="form-aside">
+    <div class="notice notice-warning"><strong>ثبت درخواست ارزیابی امنیتی</strong><p>ارزیابی امنیتی وب‌سایت صرفاً با احراز مالکیت یا مجوز کتبی و در محدوده مشخص انجام می‌شود.</p></div>
+    <h2>ضوابط درخواست</h2>
+    <ul class="safe-list">
+      <li>فقط دامنه‌ها یا سامانه‌هایی را ثبت کنید که مالک آن هستید یا مجوز رسمی بررسی دارید.</li>
+      <li>محدوده دقیق بررسی و نوع محیط (اصلی یا آزمایشی) را مشخص کنید.</li>
+      <li>گذرواژه یا کلیدهای دسترسی را در این فرم وارد نکنید.</li>
+    </ul>
+  </aside>
+  <form class="request-form" data-live-form data-kind="security_review">
+    <div class="form-heading"><span class="eyebrow">درخواست رسمی</span><h2>درخواست ارزیابی امنیتی وب‌سایت</h2><p>مشخصات دامنه و محدوده موردنظر را برای بررسی دفاعی ثبت کنید.</p></div>
+    <label>دامنه یا سامانه هدف<input type="text" name="target" placeholder="example.org" required maxlength="160" /></label>
+    <label>سمت شما<select name="role" required><option value="">انتخاب سمت</option><option>مالک سامانه</option><option>مدیر فنی مجاز</option><option>نماینده سازمان</option></select></label>
+    <label>نوع ارزیابی<select name="review_type" required><option value="">انتخاب نوع</option><option>بررسی پیکربندی و TLS</option><option>ارزیابی دفاعی وب‌اپلیکیشن</option><option>بررسی امنیتی پیش از انتشار</option><option>سایر موارد مجاز</option></select></label>
+    <label>محدوده و شرایط بررسی<textarea name="scope" rows="4" maxlength="1200" placeholder="نشانی‌های مجاز، محیط سامانه و محدودیت‌ها را بنویسید." required></textarea></label>
+    <label>ایمیل تماس <span class="required">(الزامی)</span><input type="email" name="email" placeholder="name@example.com" required maxlength="254" /></label>
+    <label class="check-row"><input type="checkbox" required /> تأیید می‌کنم مجوز قانونی برای ثبت درخواست بررسی امنیتی این سامانه را دارم.</label>
+    <button class="button button-primary" type="submit">ارسال درخواست بررسی امنیتی <span aria-hidden="true">↗</span></button>
+    <p class="form-result" data-form-result role="status" aria-live="polite"></p>
+  </form>
+</div>
+</section>
+<style>
+.checker-wrap{max-width:1120px}.checker-intro{padding:26px;border:1px solid var(--border);border-radius:var(--radius-md);background:linear-gradient(130deg,var(--surface),var(--surface-2));margin-bottom:18px}.checker-intro h2{font:700 24px var(--font-display);margin:8px 0}.checker-intro p{color:var(--muted);margin:0}.checker-input{display:flex;gap:12px;padding:18px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}.checker-input input{flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:15px;color:var(--text);font:inherit}.checker-consent{font-size:12px;color:var(--muted);line-height:1.9;margin:12px 2px 20px}.check-status{color:var(--muted);font-size:13px;margin:12px 0}.check-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.check-panel{padding:22px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);min-width:0}.check-panel h3{margin:0 0 15px;font:700 16px var(--font-display)}.check-line{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px}.check-line:last-child{border:0}.check-line span:first-child{color:var(--muted)}.check-value{font-weight:650;text-align:left;overflow-wrap:anywhere}.check-pill{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--surface-2);font-size:10px}.check-pill.good{color:#269b70}.check-pill.warn{color:#c58a25}.check-pill.bad{color:#d45d62}.check-wide{grid-column:1/-1}.check-note{font-size:12px;line-height:1.9;color:var(--muted);margin:7px 0}.check-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.check-head h2{font-size:22px;margin:0}.check-subtitle{font-size:11px;color:var(--muted)}@media(max-width:720px){.check-results{grid-template-columns:1fr}.checker-input{flex-direction:column}.checker-input button{width:100%}.check-wide{grid-column:auto}}
+</style>
+
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const services = [
+  { n:"01", title:"Digital Incident Reports", desc:"A planned intake and initial-review pathway for suspected online fraud, impersonation, extortion, abuse, threats, account compromise, and other digital incidents.", href: `${import.meta.env.BASE_URL}report`, action:"View reporting pathway", tag:"Incident review" },
+  { n:"02", title:"Protected Domain Program", desc:"A planned, low-impact monitoring programme for eligible websites and services, with notifications directed to verified owners or administrators.", href: `${import.meta.env.BASE_URL}protection-request`, action:"Programme details", tag:"Defensive monitoring" },
+  { n:"03", title:"Website Security Assessment", desc:"A planned request process for defensive reviews of websites and services, limited to assets for which documented authorization has been established.", href: `${import.meta.env.BASE_URL}security-review`, action:"Assessment details", tag:"Authorized review" },
+];
+---
+<BaseLayout title="Cybersecurity Services" active="services" description="DSIC's planned digital incident review, protected domain monitoring, and authorized website security assessment pathways.">
+  <section class="page-hero"><div class="container" data-reveal><span class="eyebrow">Services & programmes</span><h1>Practical pathways for digital security.</h1><p>DSIC is developing three defined service areas. Each is subject to operational readiness, appropriate authorization, privacy safeguards, and documented procedures.</p></div></section>
+  <section class="content-section"><div class="container">
+    <div class="service-grid">
+      {services.map((s)=><article class="service-card" data-reveal><div class="service-card-top"><span class="card-index">{s.n} / DSIC</span><span class="service-tag">{s.tag}</span></div><h2>{s.title}</h2><p>{s.desc}</p><a class="button button-secondary" href={s.href}>{s.action} <span aria-hidden="true">↗</span></a></article>)}
+    </div>
+    <div class="notice notice-warning"><strong>Availability: in development</strong><p>These are planned service pathways, not active services. The forms linked from this page are demonstrations only: they do not transmit or store information, create a case, initiate monitoring, or authorize testing. Do not enter real personal data, incident evidence, credentials, or confidential system details.</p></div>
+    <div class="prose" style="margin-top:38px"><h2>Scope and limitations</h2><p>DSIC is not an emergency service or law-enforcement authority. Active security testing will require verified authorization from the relevant owner or authorized representative and a written scope defining permitted assets, methods, exclusions, and timing. Publicly observable checks, if introduced, will be designed to remain low-impact and proportionate.</p></div>
+  </div></section>
+</BaseLayout>

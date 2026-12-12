@@ -1,0 +1,58 @@
+:root {
+  font-family: "DM Sans", sans-serif;
+  color-scheme: dark;
+  --font-display: "Manrope", "DM Sans", sans-serif;
+  /* DSIC emblem palette: midnight navy, slate blue and silver */
+  --navy-950: #050d18;
+  --navy-900: #091a2c;
+  --navy-800: #112b43;
+  --blue-500: #a9bfd3;
+  --blue-300: #d0dce7;
+  --light-50: #f3f6f8;
+  --dark-bg: #050d18;
+  --dark-surface: #0a1a2c;
+  --dark-surface-2: #112b43;
+  --dark-text: #edf2f6;
+  --dark-muted: #a4b3c2;
+  --dark-border: rgba(174, 195, 215, .18);
+  --light-bg: #f2f5f7;
+  --light-surface: #ffffff;
+  --light-surface-2: #e5ebf0;
+  --light-text: #10243a;
+  --light-muted: #5d7082;
+  --light-border: rgba(16, 36, 58, .16);
+  --accent: #a9bfd3;
+  --container: 1160px;
+  --header-height: 104px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 18px 60px rgba(0, 0, 0, .12);
+}
+:root[data-theme="dark"] {
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --surface-2: var(--dark-surface-2);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --border: var(--dark-border);
+  --header-bg: rgba(5, 13, 24, .91);
+  --hero-glow: rgba(133, 164, 193, .17);
+  --blue-500: #a9bfd3;
+  --blue-300: #d0dce7;
+  --accent: #a9bfd3;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--light-bg);
+  --surface: var(--light-surface);
+  --surface-2: var(--light-surface-2);
+  --text: var(--light-text);
+  --muted: var(--light-muted);
+  --border: var(--light-border);
+  --header-bg: rgba(242, 245, 247, .94);
+  --hero-glow: rgba(66, 101, 133, .13);
+  --blue-500: #315575;
+  --blue-300: #6687a5;
+  --accent: #315575;
+}

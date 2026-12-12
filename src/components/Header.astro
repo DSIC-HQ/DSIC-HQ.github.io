@@ -1,0 +1,91 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+const { active = "", lang = "en" } = Astro.props;
+const fa = lang === "fa";
+const currentPath = Astro.url.pathname;
+const languageHref = fa
+  ? (currentPath.replace(/^\/fa(?=\/|$)/, "") || "/")
+  : `/fa${currentPath === "/" ? "" : currentPath}`;
+const groups = fa ? [
+  { key: "organization", label: "سازمان", items: [
+    { href: `${import.meta.env.BASE_URL}fa/about`, label: "درباره DSIC", key: "about" },
+    { href: `${import.meta.env.BASE_URL}fa/mission-scope`, label: "مأموریت و محدوده فعالیت", key: "mission" },
+    { href: `${import.meta.env.BASE_URL}fa/contact`, label: "ارتباط با ما", key: "contact" },
+  ]},
+  { key: "research", label: "پژوهش", items: [
+    { href: `${import.meta.env.BASE_URL}fa/research`, label: "پژوهش", key: "research" },
+    { href: `${import.meta.env.BASE_URL}fa/publications`, label: "انتشارات", key: "publications" },
+    { href: `${import.meta.env.BASE_URL}fa/updates`, label: "اخبار و به‌روزرسانی‌ها", key: "updates" },
+  ]},
+  { key: "services", label: "خدمات", items: [
+    { href: `${import.meta.env.BASE_URL}fa/services`, label: "همه خدمات", key: "services" },
+    { href: `${import.meta.env.BASE_URL}fa/report`, label: "گزارش رخداد امنیتی", key: "report" },
+    { href: `${import.meta.env.BASE_URL}fa/protection-request`, label: "درخواست برنامه محافظت دامنه", key: "protection" },
+    { href: `${import.meta.env.BASE_URL}fa/security-review`, label: "درخواست ارزیابی امنیتی", key: "security-review" },
+  ]},
+  { key: "resources", label: "منابع", items: [
+    { href: `${import.meta.env.BASE_URL}fa/policies`, label: "سیاست‌ها", key: "policies" },
+    { href: `${import.meta.env.BASE_URL}fa/responsible-disclosure`, label: "افشای مسئولانه", key: "disclosure" },
+    { href: `${import.meta.env.BASE_URL}fa/research-ethics`, label: "اخلاق پژوهش", key: "ethics" },
+    { href: `${import.meta.env.BASE_URL}fa/legal`, label: "حریم خصوصی و شرایط استفاده", key: "legal" },
+  ]},
+] : [
+  { key: "organization", label: "Organization", items: [
+    { href: `${import.meta.env.BASE_URL}about`, label: "About DSIC", key: "about" },
+    { href: `${import.meta.env.BASE_URL}mission-scope`, label: "Mission & Scope", key: "mission" },
+    { href: `${import.meta.env.BASE_URL}contact`, label: "Contact", key: "contact" },
+  ]},
+  { key: "research", label: "Research", items: [
+    { href: `${import.meta.env.BASE_URL}research`, label: "Research", key: "research" },
+    { href: `${import.meta.env.BASE_URL}publications`, label: "Publications", key: "publications" },
+    { href: `${import.meta.env.BASE_URL}updates`, label: "Updates", key: "updates" },
+  ]},
+  { key: "services", label: "Services", items: [
+    { href: `${import.meta.env.BASE_URL}services`, label: "All Services", key: "services" },
+    { href: `${import.meta.env.BASE_URL}report`, label: "Incident Reports", key: "report" },
+    { href: `${import.meta.env.BASE_URL}protection-request`, label: "Protected Domain", key: "protection" },
+    { href: `${import.meta.env.BASE_URL}security-review`, label: "Security Review", key: "security-review" },
+  ]},
+  { key: "resources", label: "Resources", items: [
+    { href: `${import.meta.env.BASE_URL}policies`, label: "Policies", key: "policies" },
+    { href: `${import.meta.env.BASE_URL}responsible-disclosure`, label: "Responsible Disclosure", key: "disclosure" },
+    { href: `${import.meta.env.BASE_URL}research-ethics`, label: "Research Ethics", key: "ethics" },
+    { href: `${import.meta.env.BASE_URL}legal`, label: "Privacy & Terms", key: "legal" },
+  ]},
+];
+const homeHref = fa ? "/fa" : "/";
+const groupIsActive = (group) => group.items.some((item) => item.key === active);
+---
+<header class="site-header" data-site-header>
+  <div class="header-inner container">
+    <a class="brand" href={homeHref} aria-label="DSIC home">
+      <img class="brand-logo" src={`${import.meta.env.BASE_URL}images/DSIC_LOGO.png`} alt="DSIC official emblem" />
+      <span class="brand-copy"><strong>DSIC</strong><small>{fa ? "مرکز بررسی امنیت دیجیتال" : "Digital Security Investigation Center"}</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label={fa ? "باز کردن فهرست" : "Open navigation"} aria-expanded="false" data-menu-toggle>
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" aria-label="Main navigation" data-site-nav>
+      <a class:list={{ "nav-home": true, active: active === "home" }} href={homeHref} aria-current={active === "home" ? "page" : undefined}>{fa ? "خانه" : "Home"}</a>
+      {groups.map((group) => (
+        <details class:list={{ "nav-dropdown": true, "is-active": groupIsActive(group) }}>
+          <summary aria-haspopup="true">{group.label}<svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg></summary>
+          <div class="nav-dropdown-menu">
+            {group.items.map((item) => (
+              <a href={item.href} class:list={{ active: active === item.key }} aria-current={active === item.key ? "page" : undefined}>{item.label}</a>
+            ))}
+          </div>
+        </details>
+      ))}
+      <div class="nav-mobile-theme">
+        <ThemeToggle />
+        <a class="language-switch" href={languageHref} lang={fa ? "en" : "fa"} aria-label={fa ? "Switch to English" : "تغییر زبان به فارسی"} title={fa ? "English" : "فارسی"}><span class="language-code">{fa ? "EN" : "FA"}</span></a>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <ThemeToggle />
+      <a class="language-switch" href={languageHref} lang={fa ? "en" : "fa"} aria-label={fa ? "Switch to English" : "تغییر زبان به فارسی"} title={fa ? "English" : "فارسی"}><span class="language-code">{fa ? "EN" : "FA"}</span></a>
+      <a class="header-contact" href={fa ? "/fa/contact" : "/contact"}>{fa ? "ارتباط با ما" : "Get in touch"} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>

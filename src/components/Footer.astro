@@ -1,0 +1,26 @@
+---
+const { lang = "en" } = Astro.props;
+const fa = lang === "fa";
+const root = fa ? "/fa" : "";
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href={root || "/"} aria-label="DSIC home">
+          <img class="brand-logo" src={`${import.meta.env.BASE_URL}images/DSIC_LOGO.png`} alt="DSIC official emblem" />
+          <span class="brand-copy"><strong>DSIC</strong><small>{fa ? "مرکز بررسی امنیت دیجیتال" : "Digital Security Investigation Center"}</small></span>
+        </a>
+        <p>{fa ? "ابتکار مستقل امنیت سایبری." : "Independent cybersecurity initiative."}<br />{fa ? "حفاظت دیجیتال بر پایه رویکرد مسئولانه." : "Digital protection through responsible practice."}</p>
+      </div>
+      <div class="footer-links">
+        <div><span class="footer-label">{fa ? "مرکز" : "The center"}</span><a href={`${root}/about`}>{fa ? "درباره DSIC" : "About DSIC"}</a><a href={`${root}/services`}>{fa ? "حوزه‌های خدمات" : "Service areas"}</a><a href={`${root}/research`}>{fa ? "پژوهش" : "Research"}</a></div>
+        <div><span class="footer-label">{fa ? "اطلاعات" : "Information"}</span><a href={`${root}/publications`}>{fa ? "انتشارات" : "Publications"}</a><a href={`${root}/updates`}>{fa ? "اخبار" : "Updates"}</a><a href={`${root}/contact`}>{fa ? "تماس" : "Contact"}</a><a href="https://github.com/DSIC-HQ" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {fa ? "مرکز بررسی امنیت دیجیتال" : "Digital Security Investigation Center"}.</span>
+      <span class="independent-note">{fa ? "ابتکار مستقل · نهاد دولتی یا انتظامی نیست" : "INDEPENDENT INITIATIVE · NOT A GOVERNMENT OR LAW-ENFORCEMENT BODY"}</span>
+    </div>
+  </div>
+</footer>

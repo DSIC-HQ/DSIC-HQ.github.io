@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const areas = [
+  ["01","Application & software security","Secure software design, common vulnerability classes, code quality, and practical defensive engineering."],
+  ["02","Network & infrastructure security","Network architecture, exposure management, service resilience, and defensive configuration."],
+  ["03","Digital threat analysis","Responsible review of significant incidents, threat activity, and publicly documented security developments."],
+  ["04","Open-source security engineering","Development and evaluation of tools that support cybersecurity research and defensive workflows."],
+  ["05","Digital investigations & OSINT","Careful analysis of publicly available information, with attention to legality, privacy, provenance, and source reliability."],
+  ["06","Security awareness & documentation","Accessible technical publications and educational material that explain security concepts and findings."]
+];
+---
+<BaseLayout title="Research" active="research" description="DSIC research areas across software, infrastructure, digital threat analysis, and open-source security engineering.">
+  <section class="page-hero"><div class="container" data-reveal><span class="eyebrow">Research & technical development</span><h1>Technical insight.<br />Responsible outcomes.</h1><p>Research supports DSIC's service-development goals and contributes to a more informed understanding of digital security challenges.</p></div></section>
+  <section class="content-section"><div class="container"><div class="card-grid">
+    {areas.map(([number,title,description])=><article class="info-card" data-reveal><span class="card-index">{number} / RESEARCH</span><h3>{title}</h3><p>{description}</p></article>)}
+  </div><div class="status-note">Research topics describe areas of interest and development, not a claim that every capability is currently offered. Any active assessment of third-party systems requires prior authorization and a documented scope.</div></div></section>
+</BaseLayout>

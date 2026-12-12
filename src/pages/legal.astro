@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Privacy & Terms" active="legal" description="Privacy information, terms of use, acceptable use, disclaimer, and data handling notes for the DSIC website.">
+  <section class="page-hero"><div class="container" data-reveal><span class="eyebrow">Resources / Legal</span><h1>Privacy &amp; terms.</h1><p>These notices explain the intended rules and limitations for using the DSIC website. They are informational documents for this independent initiative, not legal advice.</p></div></section>
+  <section class="content-section"><div class="container"><div class="prose" data-reveal>
+    <h2 id="privacy">Privacy notice</h2>
+    <p>DSIC respects the privacy of users and is committed to protecting information received through its services. Information submitted through DSIC forms may be processed to review requests, assess reported incidents, provide requested services, and communicate with the submitting user.</p>
+    <p><strong>DSIC does not sell or rent users' personal information, use it for unrelated advertising, or publicly publish information submitted by users.</strong> Disclosure is limited to cases authorized by the user or required by applicable law or a valid legal order. Technical infrastructure providers may process information strictly as necessary to operate the website and services.</p>
+    <p>DSIC seeks to collect only information reasonably necessary for the stated purpose. Do not submit passwords, authentication codes, payment-card security codes, or unrelated sensitive personal information.</p>
+    <p>Access to submitted information is limited to authorized personnel who need it for their assigned responsibilities. Reasonable safeguards are used to protect information against unauthorized access, alteration, loss, or disclosure.</p>
+    <p>Information is retained only as reasonably necessary for the stated purpose and applicable legal obligations. Requests concerning access, correction, or deletion may be submitted through DSIC's published contact channel and will be reviewed subject to applicable law and legitimate operational requirements.</p>
+
+    <h2 id="terms">Terms of use</h2>
+    <p>Use of DSIC services is subject to applicable law and these terms. Submitting a form does not guarantee acceptance, investigation, a particular outcome, or completion of a requested service. DSIC may review, decline, or limit requests based on scope, authorization, safety, available resources, and applicable law.</p>
+    <p>Users must provide accurate information and have the right or authorization to submit information about systems, domains, and incidents. Users must not submit credentials, unlawfully obtained data, malicious files, or information they are not authorized to share.</p>
+
+    <h2 id="acceptable-use">Acceptable use policy</h2>
+    <p>Do not use DSIC services to threaten, harass, impersonate, violate privacy, distribute malicious content, or facilitate unauthorized access or disruption. Public availability of a website or service does not constitute permission to test it. Active security assessments require explicit authorization and a documented scope from the relevant owner or authorized representative.</p>
+
+    <h2 id="disclaimer">Organizational status and disclaimer</h2>
+    <p>DSIC is an independent private initiative. It is not a government agency, police force, law-enforcement body, regulator, emergency service, or accredited authority, and does not claim statutory powers. DSIC services do not replace official law-enforcement, judicial, emergency, or regulatory channels.</p>
+    <p>Services are provided within the agreed scope and available capabilities. No guarantee of complete security, incident resolution, account recovery, financial recovery, or a particular legal outcome is made.</p>
+
+    <h2 id="retention">Data handling and retention</h2>
+    <p>DSIC applies purpose limitation, data minimization, restricted access, and reasonable security safeguards to information it handles. Retention and deletion are managed according to the purpose of collection and applicable legal obligations. Website hosting, API, and other technical providers may process connection and request data as necessary to deliver the services.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy-related requests or general questions, use the contact information published on the <a href={`${import.meta.env.BASE_URL}contact`}>Contact page</a>. Do not send passwords or authentication codes.</p>
+  </div></div></section>
+</BaseLayout>
